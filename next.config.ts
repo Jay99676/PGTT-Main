@@ -36,4 +36,23 @@ const nextConfig: NextConfig = {
   },
 };
 
+// GitHub Pages preview: PAGES_PREVIEW=1 is set only by
+// .github/workflows/pages-preview.yml, after scripts/pages-preview/prepare.mjs
+// has removed the server-only parts. It builds plain HTML files served from
+// /<repo-name>. It has no effect on the real site.
+if (process.env.PAGES_PREVIEW === "1") {
+  Object.assign(nextConfig, {
+    output: "export",
+    basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+    trailingSlash: true,
+    // Static exports don't support Cache Components or Partial Prefetching yet.
+    cacheComponents: false,
+    partialPrefetching: false,
+    // Static hosts can't resize images; the loader also adds the /<repo-name> prefix.
+    images: { loader: "custom", loaderFile: "./scripts/pages-preview/image-loader.ts" },
+  } satisfies NextConfig);
+  // Static exports can't send response headers.
+  delete nextConfig.headers;
+}
+
 export default nextConfig;

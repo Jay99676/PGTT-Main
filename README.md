@@ -40,6 +40,14 @@ With no `DATABASE_URL` set, the site uses a built-in database stored in `./data/
 - Blog posts: Markdown files in `content/blog/` (copy `_template.md`)
 - Colours and fonts: `src/app/globals.css`
 
+## Team preview (GitHub Pages)
+
+Every push to `main` publishes a preview of the public pages to
+https://jay99676.github.io/PGTT-Main/ (`.github/workflows/pages-preview.yml`).
+GitHub Pages has no server, so in the preview the client portal and owner view
+are left out and forms show a "this is a preview" message. The real site
+needs a host with a server (for example Vercel Pro) and a database.
+
 ## Secrets
 
 Never commit `.env.local`. It is listed in `.gitignore`. Use `.env.example` as the template.

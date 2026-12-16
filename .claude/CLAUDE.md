@@ -98,6 +98,10 @@ Hard limits are enforced in `.claude/settings.json`: Claude can't read or edit `
 - **No middleware/proxy for auth:** every action, route handler and data reader checks the session itself, close to the data.
 - **Chat history is stored server-side and only ever appended to:** Claude Opus 5.5 rejects replayed history whose earlier turns were edited.
 
+## Team preview on GitHub Pages
+
+`.github/workflows/pages-preview.yml` publishes a static copy on every push to `main` (https://jay99676.github.io/PGTT-Main/). On GitHub's checkout, `scripts/pages-preview/prepare.mjs` deletes portal/admin/api, swaps the server actions for "this is a preview" stubs and drops `instant`; `PAGES_PREVIEW=1` in `next.config.ts` turns on `output: "export"` with basePath and turns off Cache Components; `flatten-prefetch.mjs` fixes prefetch file names. `prepare.mjs` uses exact text matches on the login, signup and start-a-project pages: if you change those lines, update the script, or the preview build fails (on purpose). Never run `prepare.mjs` in the working folder.
+
 ## Gotchas
 
 - `cacheComponents` is on. Reading cookies, params or searchParams, or querying the DB, outside `<Suspense>` fails the build. The full rules are in `.claude/rules/nextjs.md`.
