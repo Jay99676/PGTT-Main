@@ -2,7 +2,8 @@
 
 /* ==========================================================================
    Design system: see "Design system" in .claude/CLAUDE.md.
-   - Public site: dark premium theme (`.theme-dark` on the (site) layout).
+   - Public site: light ivory + violet theme (`.theme-light` on the (site) layout).
+     The dark teal theme (`.theme-dark`) is kept and can be switched back there.
    - Portal/admin: light theme (the :root defaults below).
    Semantic tokens (bg, surface, fg, line…) switch per theme, so shared
    classes like .card / .input / .btn-secondary work in both.
@@ -76,6 +77,9 @@
   --accent-text: #13696d;
   --card-shadow: var(--shadow-card);
   --card-shadow-hover: var(--shadow-lift);
+  /* Glow colours (R G B) for shadows and highlights; each theme sets its own. */
+  --glow: 108 201 201;
+  --glow-deep: 58 168 171;
 }
 
 .theme-dark {
@@ -94,9 +98,10 @@
   --menu-shadow: 0 40px 80px rgb(0 0 0 / 0.6);
 }
 
-/* Light public site: warm ivory paper, near-black text, deep wine accent.
+/* Light public site (IN USE, chosen 2026-12-18): warm ivory paper, near-black
+   text, violet accent (#6d3fc4) with the purple logo.
    Switch the (site) layout between `theme-dark` and `theme-light`.
-   Here the accent is deep (text 7.8:1 on ivory) and fills carry white text,
+   Accent text is 5.9:1 on ivory and white on accent fills is 6.6:1 (WCAG AA),
    so ink (text on accent fills) is white. */
 .theme-light {
   color-scheme: light;
@@ -108,13 +113,17 @@
   --fg: #16130f;
   --fg-muted: #4f4942;
   --fg-subtle: #675f56;
-  --accent-text: #6e1a37;
+  --accent-text: #5a31a8;
   --card-shadow: 0 1px 2px rgb(22 19 15 / 0.04);
   --card-shadow-hover: 0 24px 48px -16px rgb(22 19 15 / 0.18);
   --menu-shadow: 0 30px 60px -20px rgb(22 19 15 / 0.18);
-  --color-accent-400: #8a2346;
-  --color-accent-500: #8a2346;
-  --color-accent-600: #6e1a37;
+  --glow: 109 63 196;
+  --glow-deep: 109 63 196;
+  --color-accent-300: #a88be8;
+  --color-accent-400: #6d3fc4;
+  --color-accent-500: #6d3fc4;
+  --color-accent-600: #5a31a8;
+  --color-accent-700: #4b2890;
   --color-ink: #ffffff;
 }
 
@@ -143,7 +152,7 @@ body:has(> .theme-light) {
 
 /* Light theme overrides for the few effects that are drawn in white. */
 .theme-light .btn-primary {
-  box-shadow: 0 8px 24px -10px rgb(138 35 70 / 0.55);
+  box-shadow: 0 8px 24px -10px rgb(109 63 196 / 0.55);
 }
 .theme-light .btn-primary:hover {
   background: var(--color-accent-600);
@@ -157,7 +166,7 @@ body:has(> .theme-light) {
     linear-gradient(90deg, rgb(22 19 15 / 0.05) 1px, transparent 1px);
 }
 .theme-light .bg-glow {
-  background: radial-gradient(60% 50% at 50% 0%, rgb(58 168 171 / 0.14), transparent 70%);
+  background: radial-gradient(60% 50% at 50% 0%, rgb(var(--glow-deep) / 0.14), transparent 70%);
 }
 .theme-light .bg-grain {
   opacity: 0.05;
@@ -252,7 +261,7 @@ body:has(> .theme-light) {
 
 .btn-primary {
   @apply btn bg-accent-500 text-ink hover:bg-accent-400;
-  box-shadow: 0 0 0 1px rgb(108 201 201 / 0.3), 0 8px 24px -8px rgb(58 168 171 / 0.55);
+  box-shadow: 0 0 0 1px rgb(var(--glow) / 0.3), 0 8px 24px -8px rgb(var(--glow-deep) / 0.55);
 }
 
 .btn-secondary {
@@ -323,7 +332,7 @@ button:hover .btn-arrow {
   border-radius: inherit;
   opacity: 0;
   transition: opacity 300ms ease-out;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(108 201 201 / 0.1), transparent 45%);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--glow) / 0.1), transparent 45%);
 }
 .spotlight:hover::before {
   opacity: 1;
@@ -349,7 +358,7 @@ button:hover .btn-arrow {
 
 /* Soft accent light from above. */
 .bg-glow {
-  background: radial-gradient(60% 50% at 50% 0%, rgb(58 168 171 / 0.22), transparent 70%);
+  background: radial-gradient(60% 50% at 50% 0%, rgb(var(--glow-deep) / 0.22), transparent 70%);
 }
 
 /* Subtle film grain to stop large dark areas looking flat. */
@@ -389,8 +398,8 @@ button:hover .btn-arrow {
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(58 168 171 / 0.55); }
-  50% { box-shadow: 0 0 0 6px rgb(58 168 171 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--glow-deep) / 0.55); }
+  50% { box-shadow: 0 0 0 6px rgb(var(--glow-deep) / 0); }
 }
 .pulse-dot {
   animation: pulse-dot 1.8s ease-out infinite;

@@ -6,7 +6,7 @@ import { getPosts } from "@/lib/blog";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   const hasInsights = getPosts().length > 0;
   return (
-    <div className="theme-dark flex min-h-full flex-1 flex-col bg-bg text-fg-muted">
+    <div className="theme-light flex min-h-full flex-1 flex-col bg-bg text-fg-muted">
       <SiteHeader hasInsights={hasInsights} />
       <main id="main" className="flex-1">
         {children}

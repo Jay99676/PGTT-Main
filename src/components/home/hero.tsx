@@ -54,7 +54,7 @@ export function Hero() {
           <Reveal delay={260} className="lg:col-span-5 lg:col-start-8">
             <div aria-hidden className="relative">
               <div className="absolute -inset-px rounded-[22px] bg-gradient-to-b from-accent-400/40 via-fg/5 to-transparent" />
-              <div className="relative rounded-[21px] bg-surface/95 p-6 shadow-[0_40px_120px_-20px_rgb(58_168_171/0.35)] backdrop-blur">
+              <div className="relative rounded-[21px] bg-surface/95 p-6 shadow-[0_40px_120px_-20px_rgb(var(--glow-deep)/0.35)] backdrop-blur">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="eyebrow text-fg-subtle">Example project</p>
@@ -86,7 +86,7 @@ export function Hero() {
                     <span className="font-mono">55%</span>
                   </div>
                   <div className="mt-2 h-1 rounded-full bg-fg/[0.08]">
-                    <div className="h-full w-[55%] rounded-full bg-gradient-to-r from-accent-500 to-accent-300 shadow-[0_0_12px_rgb(108_201_201/0.7)]" />
+                    <div className="h-full w-[55%] rounded-full bg-gradient-to-r from-accent-500 to-accent-300 shadow-[0_0_12px_rgb(var(--glow)/0.7)]" />
                   </div>
                 </div>
               </div>

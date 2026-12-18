@@ -139,7 +139,7 @@ export function SiteHeader({ hasInsights = false }: { hasInsights?: boolean }) {
                       />
                       <span
                         aria-hidden
-                        className={`absolute inset-x-3 -bottom-px h-px bg-accent-400 shadow-[0_0_12px_rgb(108_201_201/0.8)] transition-opacity ${
+                        className={`absolute inset-x-3 -bottom-px h-px bg-accent-400 shadow-[0_0_12px_rgb(var(--glow)/0.8)] transition-opacity ${
                           isOpen ? "opacity-100" : "opacity-0"
                         }`}
                       />
@@ -185,7 +185,7 @@ function AnnouncementBar() {
   const a = site.announcement;
   return (
     <div className="border-b border-line bg-bg px-5 py-2 text-center text-[13px] text-fg-muted">
-      <span className="mr-2 inline-block size-1.5 rounded-full bg-accent-400 align-middle shadow-[0_0_8px_rgb(108_201_201)]" aria-hidden />
+      <span className="mr-2 inline-block size-1.5 rounded-full bg-accent-400 align-middle shadow-[0_0_8px_rgb(var(--glow))]" aria-hidden />
       {a.text}{" "}
       <Link href={a.href} className="font-medium text-fg underline decoration-accent-400/60 underline-offset-4 hover:decoration-accent-400">
         {a.linkText} →

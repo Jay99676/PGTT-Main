@@ -6,7 +6,7 @@
 export const site = {
   name: "Prism Global",
   shortName: "Prism",
-  logo: "/brand/prism-mark-transparent.png", // original logo, background made transparent (source: prism-mark.png)
+  logo: "/brand/prism-mark-plum-transparent.png", // purple logo for the light ivory + violet theme (original teal: prism-mark-transparent.png)
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   tagline: "From idea to a product a factory can build.",
   description:

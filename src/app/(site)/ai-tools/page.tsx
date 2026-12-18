@@ -14,7 +14,7 @@ export default function AiToolsPage() {
     <section className="relative isolate overflow-hidden">
       <HeroBackdrop />
       <div className="container-site flex min-h-[75vh] flex-col items-center justify-center py-24 text-center">
-        <span className="grid size-16 place-items-center rounded-2xl border border-accent-400/30 bg-surface text-accent-400 shadow-[0_0_60px_rgb(58_168_171/0.35)]">
+        <span className="grid size-16 place-items-center rounded-2xl border border-accent-400/30 bg-surface text-accent-400 shadow-[0_0_60px_rgb(var(--glow-deep)/0.35)]">
           <Icon name={aiComingSoon.icon} size={28} />
         </span>
         <span className="badge mt-10 border border-accent-400/30 text-accent-400">Coming soon</span>

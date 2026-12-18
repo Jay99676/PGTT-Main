@@ -55,7 +55,7 @@ export function ProjectForm({ services, prefill }: { services: ServiceOption[]; 
           <ol className="grid grid-cols-3 gap-2">
             {STEPS.map((label, i) => (
               <li key={label}>
-                <div className={`h-1 rounded-full transition-colors ${i <= step ? "bg-accent-400 shadow-[0_0_10px_rgb(108_201_201/0.6)]" : "bg-fg/10"}`} />
+                <div className={`h-1 rounded-full transition-colors ${i <= step ? "bg-accent-400 shadow-[0_0_10px_rgb(var(--glow)/0.6)]" : "bg-fg/10"}`} />
                 <p className={`mt-2 text-xs font-medium sm:text-sm ${i === step ? "text-fg" : "text-fg-subtle"}`}>
                   <span className="font-mono">0{i + 1}</span> <span className="hidden sm:inline">{label}</span>
                 </p>

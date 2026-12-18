@@ -34,7 +34,7 @@ export function ProcessTimeline({ phases, highlight }: { phases: Phase[]; highli
       {/* track (desktop) */}
       <span aria-hidden className="absolute top-5 right-[10%] left-[10%] hidden h-px bg-line-strong lg:block">
         <span
-          className="block h-full origin-left bg-gradient-to-r from-accent-500 to-accent-300 shadow-[0_0_14px_rgb(108_201_201/0.8)] transition-transform duration-[1600ms] ease-out"
+          className="block h-full origin-left bg-gradient-to-r from-accent-500 to-accent-300 shadow-[0_0_14px_rgb(var(--glow)/0.8)] transition-transform duration-[1600ms] ease-out"
           style={{ transform: `scaleX(${visible ? 1 : 0})` }}
         />
       </span>
@@ -48,7 +48,7 @@ export function ProcessTimeline({ phases, highlight }: { phases: Phase[]; highli
             <span
               className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-sm font-medium ${
                 active
-                  ? "border-accent-400 bg-accent-500 text-ink shadow-[0_0_24px_rgb(58_168_171/0.6)]"
+                  ? "border-accent-400 bg-accent-500 text-ink shadow-[0_0_24px_rgb(var(--glow-deep)/0.6)]"
                   : "border-line-strong bg-surface text-fg"
               }`}
             >
