@@ -55,11 +55,11 @@ src/
 │   └── ui/               Small helpers: icons, scroll animation, spotlight effect
 ├── config/               Company details (site.ts) and the header menus (navigation.ts)
 ├── content/              Website text: services, industries, FAQs (catalog.ts), form options
-└── lib/                  Server-side logic: database, login sessions, security, AI, blog loader
+└── lib/                  Server-side logic: database, login sessions, security, email, AI, blog loader
 
 content/blog/             Blog posts as Markdown files
 public/brand/             Logo images
-docs/                     Extra guides (database setup)
+docs/                     Extra guides (database setup, email setup)
 scripts/pages-preview/    Builds the GitHub Pages team preview (used only by GitHub)
 .github/workflows/        Automatic publishing of the team preview
 ```
@@ -73,6 +73,8 @@ Next.js and Node.js expect to find there, so they stay where they are.
 - Services, industries, process, FAQs, case studies, testimonials: `src/content/catalog.ts`
 - Blog posts: Markdown files in `content/blog/` (copy `_template.md`)
 - Colours and fonts: `src/app/globals.css`
+- Show or hide the client Log in / Create an account links: `features.clientAccounts` in `src/config/site.ts`
+- Where "Start a project" enquiries are emailed: see [docs/email-setup.md](docs/email-setup.md)
 
 ## Team preview (GitHub Pages)
 

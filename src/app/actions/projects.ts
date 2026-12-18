@@ -2,10 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { site } from "@/config/site";
 import { services } from "@/content/catalog";
 import { projectBudgets, projectCategories, projectStages, projectTimelines } from "@/content/project-form";
 import { getOptionalUser } from "@/lib/auth";
 import { insertProjectRequest } from "@/lib/data";
+import { emailConfigured, emailProjectRequest } from "@/lib/mailer";
 import { clientIp, LIMITS, rateLimit } from "@/lib/security";
 
 export type ProjectFormState = { error?: string; field?: string } | undefined;
@@ -59,15 +61,35 @@ export async function submitProject(_prev: ProjectFormState, formData: FormData)
     return { error: "Too many requests from your network. Please email us instead, or try again in an hour." };
   }
 
-  const user = await getOptionalUser();
   const { nda, ...data } = parsed.data;
   const { website, ...rest } = data;
   void website; // honeypot, not stored
+  const request = { ...rest, nda: nda === "on" };
+
+  // Save to the database AND email the company inbox. The request only fails
+  // when neither worked, so an enquiry is never lost while the database is
+  // missing (e.g. before the real launch) or the email settings are not filled in.
+  let saved = false;
   try {
-    await insertProjectRequest(user?.id ?? null, { ...rest, nda: nda === "on" });
+    const user = await getOptionalUser().catch(() => null);
+    await insertProjectRequest(user?.id ?? null, request);
+    saved = true;
   } catch (err) {
     console.error("Saving project request failed:", err);
-    return { error: "Something went wrong saving your request. Please try again or email us." };
+  }
+
+  let emailed = false;
+  if (emailConfigured()) {
+    try {
+      await emailProjectRequest(request);
+      emailed = true;
+    } catch (err) {
+      console.error("Emailing project request failed:", err);
+    }
+  }
+
+  if (!saved && !emailed) {
+    return { error: `Something went wrong sending your request. Please try again or email us at ${site.contact.email}.` };
   }
   redirect("/start-a-project/thanks");
 }

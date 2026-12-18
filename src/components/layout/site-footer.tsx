@@ -23,8 +23,12 @@ function columns(hasInsights: boolean) {
       title: "Clients",
       links: [
         { href: "/ai-tools", label: "AI tools (coming soon)" },
-        { href: "/login", label: "Client login" },
-        { href: "/signup", label: "Create an account" },
+        ...(site.features.clientAccounts
+          ? [
+              { href: "/login", label: "Client login" },
+              { href: "/signup", label: "Create an account" },
+            ]
+          : []),
       ],
     },
   ];

@@ -151,9 +151,11 @@ export function SiteHeader({ hasInsights = false }: { hasInsights?: boolean }) {
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-4">
-            <Link href="/login" className="hidden text-[15px] text-fg-muted transition-colors hover:text-fg sm:block">
-              Log in
-            </Link>
+            {site.features.clientAccounts && (
+              <Link href="/login" className="hidden text-[15px] text-fg-muted transition-colors hover:text-fg sm:block">
+                Log in
+              </Link>
+            )}
             <Link href="/start-a-project" className="btn-primary h-10 px-4 sm:h-11 sm:px-5">
               <span className="sm:hidden">Start</span>
               <span className="hidden sm:inline">Start a project</span>
@@ -354,9 +356,11 @@ function MobileNav({ menus, onNavigate }: { menus: NavMenu[]; onNavigate: () => 
         <Link href="/start-a-project" onClick={onNavigate} className="btn-primary w-full">
           Start a project <ArrowRight size={16} aria-hidden />
         </Link>
-        <Link href="/login" onClick={onNavigate} className="btn-secondary w-full">
-          Log in
-        </Link>
+        {site.features.clientAccounts && (
+          <Link href="/login" onClick={onNavigate} className="btn-secondary w-full">
+            Log in
+          </Link>
+        )}
       </div>
     </div>
   );

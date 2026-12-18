@@ -43,5 +43,9 @@ export const site = {
     // AI tools (the built quote estimator + assistant chat). Off = one general
     // "Coming soon" page with a waitlist; the code is kept for later.
     aiTools: false,
+    // Client accounts (Log in / Create an account links in the header and footer).
+    // Off until the site has a real database: the pages still work at /login and
+    // /signup (the owner needs them for /admin/requests), they're just not linked.
+    clientAccounts: false,
   },
 } as const;
