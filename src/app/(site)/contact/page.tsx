@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/page-hero";
+import { PageHero } from "@/components/layout/page-hero";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = { title: "Contact", description: "Talk to an engineer about your product." };

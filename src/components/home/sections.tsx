@@ -1,10 +1,10 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@/components/icon";
-import { SectionHeading } from "@/components/page-hero";
-import { Reveal } from "@/components/reveal";
-import { SpotlightGroup } from "@/components/spotlight";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Icon } from "@/components/ui/icon";
+import { SectionHeading } from "@/components/layout/page-hero";
+import { Reveal } from "@/components/ui/reveal";
+import { SpotlightGroup } from "@/components/ui/spotlight";
+import { WaitlistForm } from "@/components/forms/waitlist-form";
 import { site } from "@/config/site";
 import { aiComingSoon, caseStudies, industries, serviceGroups, whyUs } from "@/content/catalog";
 

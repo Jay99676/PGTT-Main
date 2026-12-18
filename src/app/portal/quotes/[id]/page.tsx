@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { formatMoney, PageTitle, Skeleton } from "@/components/portal-ui";
+import { formatMoney, PageTitle, Skeleton } from "@/components/portal/portal-ui";
 import { site } from "@/config/site";
 import { getService } from "@/content/catalog";
 import { getMyQuote } from "@/lib/data";

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
 import { Suspense } from "react";
-import { AssistantChat } from "@/components/assistant-chat";
-import { PageTitle, Skeleton } from "@/components/portal-ui";
+import { AssistantChat } from "@/components/portal/assistant-chat";
+import { PageTitle, Skeleton } from "@/components/portal/portal-ui";
 import { getMyChatTranscript } from "@/lib/data";
 
 export const metadata: Metadata = { title: "AI assistant" };

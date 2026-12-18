@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { CallToAction } from "@/components/cta";
+import { CallToAction } from "@/components/sections/cta";
 import { CaseStudies } from "@/components/home/sections";
-import { PageHero } from "@/components/page-hero";
+import { PageHero } from "@/components/layout/page-hero";
 import { caseStudies } from "@/content/catalog";
 
 export const metadata: Metadata = { title: "Case studies" };

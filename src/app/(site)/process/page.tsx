@@ -1,9 +1,9 @@
 import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CallToAction } from "@/components/cta";
-import { PageHero } from "@/components/page-hero";
-import { ProcessTimeline } from "@/components/process-timeline";
+import { CallToAction } from "@/components/sections/cta";
+import { PageHero } from "@/components/layout/page-hero";
+import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { processPhases, services } from "@/content/catalog";
 
 export const metadata: Metadata = {

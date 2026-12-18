@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroBackdrop } from "@/components/page-hero";
+import { HeroBackdrop } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = { title: "Thank you", robots: { index: false } };
 

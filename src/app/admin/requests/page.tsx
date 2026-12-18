@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/layout/logo";
 import { getService } from "@/content/catalog";
 import { projectStages } from "@/content/project-form";
 import { adminListProjectRequests, adminListWaitlist, requireAdmin } from "@/lib/data";

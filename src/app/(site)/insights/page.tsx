@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryChips } from "@/components/blog/category-chips";
 import { PostCard } from "@/components/blog/post-card";
-import { CallToAction } from "@/components/cta";
-import { PageHero } from "@/components/page-hero";
-import { SpotlightGroup } from "@/components/spotlight";
+import { CallToAction } from "@/components/sections/cta";
+import { PageHero } from "@/components/layout/page-hero";
+import { SpotlightGroup } from "@/components/ui/spotlight";
 import { getCategories, getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {

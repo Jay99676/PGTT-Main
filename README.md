@@ -22,7 +22,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-With no `DATABASE_URL` set, the site uses a built-in database stored in `./data/`. See [DATABASE-SETUP.md](DATABASE-SETUP.md) to use your own PostgreSQL or Supabase instead.
+With no `DATABASE_URL` set, the site uses a built-in database stored in `./data/`. See [docs/database-setup.md](docs/database-setup.md) to use your own PostgreSQL or Supabase instead.
 
 ## Commands
 
@@ -32,6 +32,40 @@ With no `DATABASE_URL` set, the site uses a built-in database stored in `./data/
 | `npm run build` | Production build and type-check |
 | `npm start` | Run the production build |
 | `npm run lint` | Check the code style |
+
+## Folder map
+
+```
+src/
+├── app/                  Pages. The folder name is the web address (Next.js App Router).
+│   ├── (site)/           Public website: /, /services, /about, /start-a-project, /login …
+│   ├── portal/           Client portal (/portal): login required
+│   ├── admin/            Owner view (/admin/requests): only emails in ADMIN_EMAILS
+│   ├── actions/          Form handlers that run on the server (sign up, log in, project form …)
+│   ├── api/              Server endpoints (AI assistant chat)
+│   ├── layout.tsx        Wraps every page (fonts, page title)
+│   └── globals.css       Colours, fonts and shared styles
+├── components/           Reusable building blocks used by the pages
+│   ├── layout/           Header, footer, logo, page title banner
+│   ├── home/             Sections that appear only on the home page
+│   ├── sections/         Sections reused on many pages (call to action, FAQ, process steps)
+│   ├── forms/            Start-a-project, sign-up/log-in, quote and waitlist forms
+│   ├── blog/             Blog ("Insights") cards and article rendering
+│   ├── portal/           Client portal pieces (portal UI, assistant chat)
+│   └── ui/               Small helpers: icons, scroll animation, spotlight effect
+├── config/               Company details (site.ts) and the header menus (navigation.ts)
+├── content/              Website text: services, industries, FAQs (catalog.ts), form options
+└── lib/                  Server-side logic: database, login sessions, security, AI, blog loader
+
+content/blog/             Blog posts as Markdown files
+public/brand/             Logo images
+docs/                     Extra guides (database setup)
+scripts/pages-preview/    Builds the GitHub Pages team preview (used only by GitHub)
+.github/workflows/        Automatic publishing of the team preview
+```
+
+Files in the main folder (`package.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`) are settings that
+Next.js and Node.js expect to find there, so they stay where they are.
 
 ## Where to change things
 

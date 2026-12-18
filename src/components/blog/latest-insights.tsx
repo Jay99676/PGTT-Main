@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PostCard } from "@/components/blog/post-card";
-import { SectionHeading } from "@/components/page-hero";
-import { SpotlightGroup } from "@/components/spotlight";
+import { SectionHeading } from "@/components/layout/page-hero";
+import { SpotlightGroup } from "@/components/ui/spotlight";
 import { getPosts } from "@/lib/blog";
 
 /** Homepage "Insights" block: the 3 newest posts. Hidden until a post is published. */

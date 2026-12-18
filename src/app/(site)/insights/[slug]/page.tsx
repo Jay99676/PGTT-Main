@@ -5,8 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/blog/markdown";
 import { PostCard } from "@/components/blog/post-card";
-import { CallToAction } from "@/components/cta";
-import { HeroBackdrop } from "@/components/page-hero";
+import { CallToAction } from "@/components/sections/cta";
+import { HeroBackdrop } from "@/components/layout/page-hero";
 import { site } from "@/config/site";
 import { formatPostDate, getPost, getPosts } from "@/lib/blog";
 

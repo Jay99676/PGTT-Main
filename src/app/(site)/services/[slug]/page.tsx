@@ -2,11 +2,11 @@ import { ArrowRight, Check, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CallToAction } from "@/components/cta";
-import { FaqList } from "@/components/faq";
-import { Icon } from "@/components/icon";
-import { PageHero, SectionHeading } from "@/components/page-hero";
-import { ProcessTimeline } from "@/components/process-timeline";
+import { CallToAction } from "@/components/sections/cta";
+import { FaqList } from "@/components/sections/faq";
+import { Icon } from "@/components/ui/icon";
+import { PageHero, SectionHeading } from "@/components/layout/page-hero";
+import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { faqs, getPhase, getService, getServiceGroup, processPhases, services } from "@/content/catalog";
 
 // Every known slug is prerendered by generateStaticParams, so this page is

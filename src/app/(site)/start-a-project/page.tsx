@@ -1,11 +1,11 @@
 import { Clock, Lock, MessageSquare } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProjectForm } from "@/components/project-form";
+import { ProjectForm } from "@/components/forms/project-form";
 import { site } from "@/config/site";
 import { serviceGroups } from "@/content/catalog";
 import { getOptionalUser } from "@/lib/auth";
-import { HeroBackdrop } from "@/components/page-hero";
+import { HeroBackdrop } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
   title: "Start a project",

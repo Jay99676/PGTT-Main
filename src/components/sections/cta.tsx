@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { HeroBackdrop } from "@/components/page-hero";
-import { Reveal } from "@/components/reveal";
+import { HeroBackdrop } from "@/components/layout/page-hero";
+import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/config/site";
 
 /** Closing call-to-action used at the bottom of most pages. */

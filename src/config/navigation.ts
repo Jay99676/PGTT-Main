@@ -1,6 +1,6 @@
 // Header + footer navigation, derived from the catalog so menus never drift
 // from the actual pages.
-import type { IconName } from "@/components/icon";
+import type { IconName } from "@/components/ui/icon";
 import { aiComingSoon, industries, serviceGroups } from "@/content/catalog";
 
 export type NavLink = { href: string; label: string; description?: string; icon?: IconName; badge?: string };

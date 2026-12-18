@@ -1,8 +1,8 @@
 // The business catalog: services, industries, process, FAQs, AI tools.
 // One source of truth for the website, the header menus and (when enabled)
-// the AI system prompts. Icon values are names from src/components/icon.tsx.
+// the AI system prompts. Icon values are names from src/components/ui/icon.tsx.
 
-import type { IconName } from "@/components/icon";
+import type { IconName } from "@/components/ui/icon";
 
 // ---------------------------------------------------------------------------
 // Process (the client journey). Services reference a phase by id.

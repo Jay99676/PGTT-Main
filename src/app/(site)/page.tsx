@@ -1,14 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { LatestInsights } from "@/components/blog/latest-insights";
-import { CallToAction } from "@/components/cta";
-import { FaqList } from "@/components/faq";
+import { CallToAction } from "@/components/sections/cta";
+import { FaqList } from "@/components/sections/faq";
 import { Hero } from "@/components/home/hero";
 import { AiTeaser, CaseStudies, ClientsStrip, IndustriesGrid, ProofStrip, ServicesGrid, WhyUs } from "@/components/home/sections";
 import { Testimonials } from "@/components/home/testimonials";
-import { SectionHeading } from "@/components/page-hero";
-import { ProcessTimeline } from "@/components/process-timeline";
-import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/layout/page-hero";
+import { ProcessTimeline } from "@/components/sections/process-timeline";
+import { Reveal } from "@/components/ui/reveal";
 import { faqs, processPhases, testimonials } from "@/content/catalog";
 
 export default function HomePage() {

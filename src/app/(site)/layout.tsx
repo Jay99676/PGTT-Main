@@ -1,5 +1,5 @@
-import { SiteHeader } from "@/components/header/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { getPosts } from "@/lib/blog";
 
 // The public site uses the dark premium theme; the portal and admin stay light.

@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CallToAction } from "@/components/cta";
-import { Icon } from "@/components/icon";
-import { PageHero } from "@/components/page-hero";
+import { CallToAction } from "@/components/sections/cta";
+import { Icon } from "@/components/ui/icon";
+import { PageHero } from "@/components/layout/page-hero";
 import { serviceGroups } from "@/content/catalog";
 
 export const metadata: Metadata = {

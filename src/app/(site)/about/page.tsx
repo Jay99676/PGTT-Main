@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CallToAction } from "@/components/cta";
+import { CallToAction } from "@/components/sections/cta";
 import { WhyUs } from "@/components/home/sections";
 import { Testimonials } from "@/components/home/testimonials";
-import { PageHero, SectionHeading } from "@/components/page-hero";
+import { PageHero, SectionHeading } from "@/components/layout/page-hero";
 import { site } from "@/config/site";
 import { testimonials } from "@/content/catalog";
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/layout/logo";
 import { site } from "@/config/site";
 import { getCurrentUser } from "@/lib/auth";
 

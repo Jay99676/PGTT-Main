@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import { HeroBackdrop } from "@/components/page-hero";
-import { Reveal } from "@/components/reveal";
+import { HeroBackdrop } from "@/components/layout/page-hero";
+import { Reveal } from "@/components/ui/reveal";
 
 const trust = ["NDA before you share anything", "Engineers on every project", "One team from sketch to scale"];
 

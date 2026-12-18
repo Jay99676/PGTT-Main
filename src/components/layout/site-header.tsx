@@ -4,8 +4,8 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/icon";
-import { Logo } from "@/components/logo";
+import { Icon } from "@/components/ui/icon";
+import { Logo } from "@/components/layout/logo";
 import { buildNavMenus, type NavMenu } from "@/config/navigation";
 import { site } from "@/config/site";
 

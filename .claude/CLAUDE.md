@@ -105,7 +105,7 @@ Hard limits are enforced in `.claude/settings.json`: Claude can't read or edit `
 ## Gotchas
 
 - `cacheComponents` is on. Reading cookies, params or searchParams, or querying the DB, outside `<Suspense>` fails the build. The full rules are in `.claude/rules/nextjs.md`.
-- Page and layout files may only export names Next.js recognizes. Put shared UI in `src/components/`.
+- Page and layout files may only export names Next.js recognizes. Put shared UI in `src/components/<group>/`: `layout`, `home`, `sections`, `forms`, `blog`, `portal`, `ui` (folder map in README.md).
 - The project sits in OneDrive. If `npm run build` fails with `EPERM ... unlink .next/server/...`, delete `.next/server` and `.next/static` and build again.
 - The production server must be restarted after `npm run build`. A stale `next start` serves old code.
 - The owner is not a developer. Explain results in plain language and say which page to open to see a change.

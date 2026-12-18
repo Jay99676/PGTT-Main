@@ -2,9 +2,9 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CallToAction } from "@/components/cta";
-import { Icon } from "@/components/icon";
-import { PageHero, SectionHeading } from "@/components/page-hero";
+import { CallToAction } from "@/components/sections/cta";
+import { Icon } from "@/components/ui/icon";
+import { PageHero, SectionHeading } from "@/components/layout/page-hero";
 import { getIndustry, getService, industries } from "@/content/catalog";
 
 // Every known slug is prerendered by generateStaticParams, so this page is

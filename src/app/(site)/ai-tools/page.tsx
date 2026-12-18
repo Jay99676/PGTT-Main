@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon } from "@/components/icon";
-import { HeroBackdrop } from "@/components/page-hero";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Icon } from "@/components/ui/icon";
+import { HeroBackdrop } from "@/components/layout/page-hero";
+import { WaitlistForm } from "@/components/forms/waitlist-form";
 import { aiComingSoon } from "@/content/catalog";
 
 export const metadata: Metadata = { title: "AI tools (coming soon)", description: aiComingSoon.summary };

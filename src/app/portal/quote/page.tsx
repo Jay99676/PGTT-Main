@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { PageTitle, Skeleton } from "@/components/portal-ui";
-import { QuoteForm } from "@/components/quote-form";
+import { PageTitle, Skeleton } from "@/components/portal/portal-ui";
+import { QuoteForm } from "@/components/forms/quote-form";
 import { site } from "@/config/site";
 import { services } from "@/content/catalog";
 import { getCurrentUser } from "@/lib/auth";
